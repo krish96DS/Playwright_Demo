@@ -1,0 +1,56 @@
+import { test, expect } from '@playwright/test';
+
+test('verify login functionality using valid credentials', async ({ page }) => {
+  await page.goto('http://secure.smartbearsoftware.com/samples/TestComplete11/WebOrders/Login.aspx');
+  await page.getByRole('textbox', { name: 'Username:' }).fill('Tester');
+  await page.getByRole('textbox', { name: 'Password:' }).fill('test');
+  await page.getByRole('button', { name: 'Login' }).click();
+  await expect(page.locator('h2')).toContainText('List of All Orders');
+
+   await page.getByRole('link', { name: 'Order', exact: true }).click();
+  await page.getByLabel('Product:*').selectOption('FamilyAlbum');
+  await page.getByRole('textbox', { name: 'Quantity:*' }).click();
+  await page.getByRole('textbox', { name: 'Quantity:*' }).fill('');
+  await page.getByRole('textbox', { name: 'Quantity:*' }).press('NumLock');
+  await page.getByRole('textbox', { name: 'Quantity:*' }).fill('50');
+  await page.getByRole('textbox', { name: 'Quantity:*' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Price per unit:' }).fill('55');
+  await page.getByRole('textbox', { name: 'Price per unit:' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Discount:' }).fill('60');
+  await page.getByRole('textbox', { name: 'Discount:' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Total:' }).fill('70');
+  await page.getByRole('textbox', { name: 'Total:' }).press('Tab');
+  await page.getByRole('button', { name: 'Calculate' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Customer name:*' }).fill('balaji');
+  await page.getByRole('textbox', { name: 'Customer name:*' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Street:*' }).fill('4thcriss');
+  await page.getByRole('textbox', { name: 'Street:*' }).press('Tab');
+  await page.getByRole('textbox', { name: 'City:*' }).fill('city');
+  await page.getByRole('textbox', { name: 'City:*' }).press('Tab');
+  await page.getByRole('textbox', { name: 'State:' }).fill('tate');
+  await page.getByRole('textbox', { name: 'State:' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Zip:*' }).fill('kjbv');
+  await page.getByRole('textbox', { name: 'Zip:*' }).press('Tab');
+  await page.getByRole('radio', { name: 'Visa' }).check();
+  await page.getByRole('radio', { name: 'Visa' }).press('Tab');
+  await page.getByRole('radio', { name: 'Visa' }).press('`');
+  await page.getByRole('textbox', { name: 'Card Nr:*' }).fill('`hivh');
+  await page.getByRole('textbox', { name: 'Card Nr:*' }).press('Tab');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).fill('hvikv');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).press('Tab');
+  await page.getByRole('link', { name: 'Process' }).click();
+  await page.getByRole('textbox', { name: 'Zip:*' }).click();
+  await page.getByRole('textbox', { name: 'Zip:*' }).fill('351651');
+  await page.getByRole('textbox', { name: 'Card Nr:*' }).click();
+  await page.getByRole('textbox', { name: 'Card Nr:*' }).fill('52161');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).click();
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).fill('v');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).press('ArrowRight');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).press('ArrowRight');
+  await page.getByRole('textbox', { name: 'Expire date (mm/yy):*' }).fill('05/12');
+  await page.getByRole('link', { name: 'Process' }).click();
+  await expect(page.getByRole('strong')).toContainText('New order has been successfully added.');
+
+  await page.getByRole('link', { name: 'Logout' }).click();
+  await expect(page.getByRole('button', { name: 'Login' })).toBeVisible();
+});
